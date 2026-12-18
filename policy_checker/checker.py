@@ -13,7 +13,7 @@ STOPWORDS = {
 
 def _sentences(text: str) -> List[str]:
     """Split text into simple sentence-like claims."""
-    return [part.strip() for part in re.split(r"(?<=[.!?])\\s+|\\n+", text) if part.strip()]
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+|\n+", text) if part.strip()]
 
 
 def _terms(text: str) -> Set[str]:
