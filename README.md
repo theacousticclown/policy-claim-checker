@@ -35,7 +35,7 @@ Request JSON:
 {"reference": "Reference policy text", "answer": "Claim one. Claim two."}
 ```
 
-Response JSON contains a `results` array with the verdict for each claim.
+The response contains a `results` array with one verdict per claim.
 
 `GET /health` returns `{"status":"ok"}`.
 
@@ -47,7 +47,7 @@ Response JSON contains a `results` array with the verdict for each claim.
 
 ## Design choices and limitations
 
-This is a transparent lexical baseline, not a semantic entailment model. It does not reliably understand paraphrases, negation, conditions, or whether two sentences mean the same thing. For example, it may miss that "within one month" means "within 30 days", and it can over-credit a sentence that repeats policy keywords while reversing their meaning.
+This is a transparent lexical baseline, not a semantic entailment model. It does not reliably understand paraphrases, negation, conditions, or whether two sentences mean the same thing. It can miss equivalent wording and over-credit a sentence that repeats policy keywords while reversing their meaning. The overlap score is a heuristic, not proof of factual support.
 
 A production system should add contradiction detection, broader labelled evaluation data, and human review for uncertain cases.
 
