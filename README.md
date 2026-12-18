@@ -1,6 +1,6 @@
 # Policy Claim Checker
 
-A small deterministic Python tool that checks each sentence in an AI answer against a reference policy document.
+A deterministic Python tool with a Streamlit interface that checks each sentence in an AI answer against a reference policy document.
 
 ## Run locally
 
@@ -8,12 +8,20 @@ Requires Python 3.8+.
 
 ```bash
 pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python -m policy_checker.cli --reference examples/policy.txt --answer examples/mixed_answer.txt
-python app.py
+streamlit run streamlit_app.py
 ```
 
-Open http://localhost:10000 for the browser UI.
+Run the tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The original Flask interface and JSON API are also available:
+
+```bash
+python app.py
+```
 
 ## How it works
 
@@ -25,21 +33,7 @@ The checker tokenizes the reference and each answer sentence, removes common sto
 
 Each result includes the claim, verdict, overlap score, and matched terms.
 
-## API
-
-`POST /api/check`
-
-Request JSON:
-
-```json
-{"reference": "Reference policy text", "answer": "Claim one. Claim two."}
-```
-
-The response contains a `results` array with one verdict per claim.
-
-`GET /health` returns `{"status":"ok"}`.
-
-## Example cases
+## Examples
 
 - `examples/supported_answer.txt`: claims reflected in the policy.
 - `examples/unsupported_answer.txt`: claims not found in the policy.
@@ -51,6 +45,12 @@ This is a transparent lexical baseline, not a semantic entailment model. It does
 
 A production system should add contradiction detection, broader labelled evaluation data, and human review for uncertain cases.
 
-## Deploy on Render
+## Deploy free with Streamlit Community Cloud
 
-The included `render.yaml` defines a Python web service. In Render, choose **New + → Blueprint**, select this repository, review the planned service, and apply it. The service uses the `/health` endpoint for health checks.
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/).
+2. Sign in with GitHub and authorize access to this repository.
+3. Select **Create app**.
+4. Choose repository `theacousticclown/policy-claim-checker`, branch `main`, and main file path `streamlit_app.py`.
+5. Select **Deploy**. Streamlit installs the packages listed in `requirements.txt`.
+
+The app is configured to run from the repository root. No secrets or environment variables are required.
